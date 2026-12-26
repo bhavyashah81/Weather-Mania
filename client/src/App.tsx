@@ -20,6 +20,8 @@ interface WeatherData {
   name: string;
 }
 
+const apiBase = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
+
 function App() {
   const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(false);
@@ -60,7 +62,7 @@ function App() {
       setLoading(true);
       setError(null);
 
-      const response = await fetch(`http://localhost:8000/api/weather/current?lat=${lat}&lon=${lon}`);
+      const response = await fetch(`${apiBase}/api/weather/current?lat=${lat}&lon=${lon}`);
       
       if (!response.ok) {
         throw new Error('Failed to fetch weather data');
@@ -85,7 +87,7 @@ function App() {
       setError(null);
 
       // First geocode the search query
-      const geoResponse = await fetch(`http://localhost:8000/api/geocoding?q=${encodeURIComponent(searchQuery)}`);
+      const geoResponse = await fetch(`${apiBase}/api/geocoding?q=${encodeURIComponent(searchQuery)}`);
       
       if (!geoResponse.ok) {
         throw new Error('Failed to find location');
@@ -381,7 +383,7 @@ function App() {
         }}>
           <p>Weather data provided by OpenWeatherMap</p>
           <p style={{ marginTop: '0.5rem' }}>
-            Backend: http://localhost:8000 | Frontend: http://localhost:3000
+            Backend: ${apiBase} | Frontend: http://localhost:3000
           </p>
         </div>
       </div>

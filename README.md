@@ -1,15 +1,21 @@
-# Weather-Mania
-An Interactive weather app that can be used by every day users.
+# Weather Mania
 
-Some Core Functionalities are...
+Look up a city or use your location to check current conditions, a five-day outlook and three-hour forecast intervals for the next day. The Celsius or Fahrenheit preference stays in your browser.
 
-Real-time Conditions: Current temperature, humidity, wind speed/direction, “feels like” index, UV index, and air quality in one clear dashboard.
+![Weather Mania showing Waterloo with example weather data](docs/preview.png)
 
-Minute-by-Minute Forecast: Precise precipitation and temperature predictions for the next 60 minutes, updated every few minutes.
+_The screenshot uses sample weather data._
 
-Hourly & 10-Day Outlook: Easy-to-read charts and concise bullet-point summaries, highlighting temperature trends, chance of rain/snow, and sunrise/sunset times.
+## Start the dashboard
 
-Interactive Radar & Maps: Animated radar loops for precipitation, cloud cover, and severe-weather cells; zoomable global and local views.
+1. Use Node.js 22 or newer and run `npm ci --prefix server`.
+2. Copy `server/.env.example` to `server/.env` and set your own [OpenWeather API key](https://openweathermap.org/api).
+3. Run `npm start`, open [127.0.0.1:8000](http://127.0.0.1:8000) and search for Waterloo. Switch units, then reload to check your preference.
 
-Severe Weather Alerts: Push notifications for watches, warnings, and advisories (flood, storm, heatwave), with customizable alert thresholds.
+## How it works
 
+The [dashboard](server/public/index.html) asks Express for coordinates, current conditions and forecast data. The server validates inputs and caches successful responses for ten minutes. It also provides an air pollution endpoint. See [setup notes](SETUP.md) for the optional React client.
+
+## Tests
+
+Run `node --test server/weather.test.js` after installing the server dependencies. The tests use sample responses to verify input validation, missing configuration, cache hits and provider rate limits. The [workflow](.github/workflows/ci.yml) also exercises the React search form.

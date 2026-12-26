@@ -335,7 +335,7 @@
         <!-- New: Hourly Forecast -->
         <div class="hourly-container" id="hourlyContainer" style="display: none;">
             <div class="weather-card">
-                <h3 style="text-align: center; margin-bottom: 1.5rem; font-size: 1.5rem;">⏰ Today's Hourly Forecast</h3>
+                <h3 style="text-align: center; margin-bottom: 1.5rem; font-size: 1.5rem;">⏰ Next 24 hours · 3-hour intervals</h3>
                 <div class="hourly-scroll" style="overflow-x: auto; padding: 1rem 0;">
                     <div class="hourly-grid" id="hourlyGrid" style="display: flex; gap: 1rem; min-width: max-content;">
                         <!-- Hourly items will be populated by JavaScript -->
@@ -362,7 +362,7 @@
     </div>
 
     <script>
-        const API_BASE = 'http://localhost:8000';
+        const API_BASE = window.location.origin;
         
         const elements = {
             searchForm: document.getElementById('searchForm'),
@@ -462,7 +462,7 @@
 
         function displayWeather(data) {
             lastCurrentData = data;
-            elements.location.innerHTML = `📍 ${data.name}, ${data.sys.country}`;
+            elements.location.textContent = `📍 ${data.name}, ${data.sys.country}`;
             elements.weatherIcon.textContent = getWeatherEmoji(data.weather[0].main);
             elements.temperature.textContent = formatTemp(data.main.temp);
             elements.description.textContent = data.weather[0].description;
@@ -558,6 +558,10 @@
                     fetch(`${API_BASE}/api/weather/forecast?lat=${lat}&lon=${lon}`)
                 ]);
                 
+                if (currentResponse.status === 503) {
+                    showError('Set OPENWEATHER_API_KEY in server/.env and restart the server.');
+                    return;
+                }
                 if (!currentResponse.ok || !forecastResponse.ok) {
                     throw new Error('Failed to fetch weather data');
                 }
